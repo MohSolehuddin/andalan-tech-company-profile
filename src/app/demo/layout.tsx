@@ -5,6 +5,7 @@ import { formatIDR, tierById } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
 import { QrShare } from "@/components/demo/QrShare";
 import { SaveDataToggle } from "@/components/demo-hub/SaveDataToggle";
+import { WhyToggle } from "@/components/demo-hub/WhyToggle";
 
 export const metadata: Metadata = {
   title: "Demo Website — Andalan Tech",
@@ -40,6 +41,8 @@ export default function DemoLayout({
         </span>
       </div>
       <SaveDataToggle />
+      {/* #3 Bedah halaman: titik anotasi keputusan desain, default mati */}
+      <WhyToggle />
       {children}
       {/* Pricing CTA Band */}
       <div className="border-t border-neutral-200 bg-neutral-900 px-4 py-3 text-white">
