@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import type { DemoItem, DemoCategory } from "@/lib/demo/types";
 import { formatIDR, tierBadgeClass, tierById } from "@/lib/pricing";
+import { getDemoFit } from "@/lib/demo/fits";
 
 interface DemoHubListProps {
   categories: DemoCategory[];
@@ -172,6 +173,7 @@ export function DemoHubList({ categories, items }: DemoHubListProps) {
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {catItems.map((demo) => {
                     const tier = tierById(demo.package);
+                    const fit = getDemoFit(demo);
                     return (
                       <Link
                         key={demo.slug}
@@ -223,6 +225,35 @@ export function DemoHubList({ categories, items }: DemoHubListProps) {
                                 {h}
                               </span>
                             ))}
+                          </div>
+                          {/* Fit Information (Cocok / Sebaiknya tidak untuk) */}
+                          <div className="mt-4 space-y-2.5 border-t border-neutral-100 pt-3 text-xs">
+                            <div>
+                              <span className="font-semibold text-neutral-900 block">
+                                Cocok untuk:
+                              </span>
+                              <ul className="mt-1 space-y-1 text-neutral-600">
+                                {fit.good.slice(0, 2).map((item, idx) => (
+                                  <li key={idx} className="flex items-start gap-1.5">
+                                    <span className="text-neutral-400 select-none">•</span>
+                                    <span className="leading-snug">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div>
+                              <span className="font-semibold text-neutral-700 block">
+                                Sebaiknya tidak untuk:
+                              </span>
+                              <ul className="mt-1 space-y-1 text-neutral-500">
+                                {fit.notFor.slice(0, 2).map((item, idx) => (
+                                  <li key={idx} className="flex items-start gap-1.5">
+                                    <span className="text-neutral-400 select-none">•</span>
+                                    <span className="leading-snug">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           </div>
                           <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-900 transition-all group-hover:gap-2.5">
                             Lihat demo <ArrowRight className="h-4 w-4" />

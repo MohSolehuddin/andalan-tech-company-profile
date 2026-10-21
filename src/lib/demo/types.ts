@@ -8,6 +8,11 @@ export type DemoCategory =
 
 export type PackageTier = "starter" | "bisnis" | "pro" | "custom";
 
+export interface DemoFit {
+  good: string[];
+  notFor: string[];
+}
+
 export const DEMO_CATEGORIES: DemoCategory[] = [
   "Kuliner & F&B",
   "Kesehatan & Kecantikan",
@@ -31,5 +36,6 @@ export interface DemoItem {
   accentText: string;
   ring: string;
   highlights: string[];
+  fit?: DemoFit;
 }
 
