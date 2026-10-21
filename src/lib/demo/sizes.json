@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-10-21T00:41:23.389Z",
+  "routes": {
+    "/demo": {
+      "htmlKb": 24.3,
+      "jsKb": 175.3,
+      "cssKb": 30.7,
+      "fontKb": 51.2,
+      "previewKb": 1760.7,
+      "fullKb": 2042.2,
+      "liteKb": 281.5
+    }
+  }
+}

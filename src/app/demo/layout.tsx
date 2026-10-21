@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { formatIDR, tierById } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
+import { QrShare } from "@/components/demo/QrShare";
+import { SaveDataToggle } from "@/components/demo-hub/SaveDataToggle";
 
 export const metadata: Metadata = {
   title: "Demo Website — Andalan Tech",
@@ -29,6 +31,7 @@ export default function DemoLayout({
           <ArrowLeft className="h-3.5 w-3.5" />
           Semua Demo
         </Link>
+        <QrShare />
         <span className="inline-flex items-center gap-1.5">
           <span className="hidden sm:inline">Demo dibuat oleh</span>
           <Link href="/" className="font-semibold text-white hover:underline">
@@ -36,6 +39,7 @@ export default function DemoLayout({
           </Link>
         </span>
       </div>
+      <SaveDataToggle />
       {children}
       {/* Pricing CTA Band */}
       <div className="border-t border-neutral-200 bg-neutral-900 px-4 py-3 text-white">

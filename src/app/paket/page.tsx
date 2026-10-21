@@ -11,6 +11,7 @@ import {
 import { PACKAGE_TIERS, ADDONS, formatIDR } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
 import Footer from "@/components/Footer";
+import { PaketSimulator } from "@/components/pricing/PaketSimulator";
 
 export const metadata: Metadata = {
   title: "Paket & Harga Pembuatan Website — Andalan Tech",
@@ -152,6 +153,8 @@ export default function PaketPage() {
             </div>
           ))}
         </div>
+
+        <PaketSimulator />
 
         {/* Add-ons Section */}
         <div className="mt-20">
