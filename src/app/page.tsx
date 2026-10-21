@@ -4,6 +4,7 @@ import CopyToggle from "@/components/CopyToggle";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
+import NotWorkingOn from "@/components/NotWorkingOn";
 import Portfolio from "@/components/Portfolio";
 import Pricing from "@/components/Pricing";
 import BriefChips from "@/components/demo-hub/BriefChips";
@@ -15,8 +16,9 @@ export default function Home() {
       <main>
         <Hero />
         <Benefits />
-        <Pricing />
         <Portfolio />
+        <NotWorkingOn />
+        <Pricing />
         <CopyToggle />
         <BriefChips />
         <Contact />
