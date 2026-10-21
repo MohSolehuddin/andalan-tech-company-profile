@@ -318,8 +318,16 @@ export const matchDemos = (
       }
     }
 
-    // Bangun satu kalimat alasan ringkas & jujur
-    const reason = `Cocok karena ${usahaOpt.shortReason} dan ${butuhOpt.shortReason} ${tempatOpt.shortReason}.`;
+    // Alasan harus khas per demo: sebut satu keunggulan nyata dari demo ini,
+    // bukan kalimat generik yang sama untuk ketiga rekomendasi.
+    const fitHighlight =
+      demo.highlights.find((h) =>
+        butuhOpt.keywords.some((kw) => h.toLowerCase().includes(kw))
+      ) ?? demo.highlights[0];
+
+    const reason =
+      `Cocok karena ${usahaOpt.shortReason} dan ${butuhOpt.shortReason} ${tempatOpt.shortReason}. ` +
+      `Contoh ${demo.name} sudah punya ${fitHighlight}.`;
 
     return {
       demo,
