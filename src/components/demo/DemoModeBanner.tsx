@@ -25,9 +25,27 @@ export function DemoModeBanner() {
       setSuccessCode(createDemoCode());
     };
 
+    // Tombol submit di dalam form bisa tertahan validasi HTML5 (field wajib
+    // kosong / format tanggal), sehingga event "submit" tidak pernah terbit.
+    // Di mode latihan kita hentikan kliknya lebih dulu agar kode dummy selalu
+    // muncul tanpa memaksa pengunjung mengisi formulir contoh.
+    const interceptClick = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("form button[type=\"submit\"], form input[type=\"submit\"]");
+      if (!button) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      setSuccessCode(createDemoCode());
+    };
+
     document.addEventListener("submit", interceptSubmit, true);
-    return () =>
+    document.addEventListener("click", interceptClick, true);
+    return () => {
       document.removeEventListener("submit", interceptSubmit, true);
+      document.removeEventListener("click", interceptClick, true);
+    };
   }, [demoMode]);
 
   useEffect(() => {
