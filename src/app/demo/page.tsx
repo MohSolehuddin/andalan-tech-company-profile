@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { demoItems } from "@/lib/demo/demos";
 import { DEMO_CATEGORIES } from "@/lib/demo/types";
 import { DemoHubList } from "@/components/demo-hub/DemoHubList";
+import { DemoMatcher } from "@/components/demo-hub/DemoMatcher";
 
 export const metadata: Metadata = {
   title: "Demo Website — Andalan Tech",
@@ -22,14 +24,27 @@ export default function DemoIndexPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-neutral-400">
             Setiap demo di bawah adalah website fungsional yang bisa langsung
-            dibuka. Bingung mulai dari mana? Pilih yang paling mirip bisnis
-            Anda, kami sesuaikan.
+            dibuka. Bingung mulai dari mana? Gunakan pencocok cepat di bawah
+            atau jelajahi langsung katalog lengkap.
           </p>
         </div>
       </section>
 
       <section className="container mx-auto max-w-6xl px-4 py-16">
-        <DemoHubList categories={DEMO_CATEGORIES} items={demoItems} />
+        {/* Ide #1: DemoMatcher di atas grid */}
+        <Suspense
+          fallback={
+            <div className="mb-14 rounded-2xl border border-neutral-200 bg-white p-8 text-sm text-neutral-500">
+              Memuat pencocok demo...
+            </div>
+          }>
+          <DemoMatcher items={demoItems} />
+        </Suspense>
+
+        {/* Grid Katalog Demo tetap di bawah */}
+        <div id="katalog-semua-demo">
+          <DemoHubList categories={DEMO_CATEGORIES} items={demoItems} />
+        </div>
       </section>
     </div>
   );
