@@ -1,7 +1,9 @@
 "use server";
 
 import { contactSchema } from "@/lib/schema/contactSchema";
+import { checkRateLimit, clientKeyFromHeaders } from "@/lib/server/rateLimit";
 import { transporter } from "@/lib/utils/transporterMail";
+import { headers } from "next/headers";
 import z from "zod";
 
 export type SendEmailResult = { ok: true } | { ok: false; error: string };
@@ -29,6 +31,17 @@ export const sendEmail = async (
   }
 
   try {
+    const requestHeaders = await headers();
+    const rateLimit = checkRateLimit(clientKeyFromHeaders(requestHeaders));
+
+    if (!rateLimit.ok) {
+      const retryMinutes = Math.max(1, Math.ceil(rateLimit.retryAfterSec / 60));
+      return {
+        ok: false,
+        error: `Terlalu banyak pesan. Coba lagi dalam ${retryMinutes} menit.`,
+      };
+    }
+
     await transporter.sendMail({
       from: `Hello Andalan Tech <${
         process.env.MAIL_USERNAME ?? "hello@andalan.tech"
