@@ -4,6 +4,7 @@ import { demoItems } from "@/lib/demo/demos";
 import { DEMO_CATEGORIES } from "@/lib/demo/types";
 import { DemoHubList } from "@/components/demo-hub/DemoHubList";
 import { DemoMatcher } from "@/components/demo-hub/DemoMatcher";
+import { LiveDemoBand } from "@/components/demo-hub/LiveDemoBand";
 
 export const metadata: Metadata = {
   title: "Demo Website — Andalan Tech",
@@ -31,6 +32,9 @@ export default function DemoIndexPage() {
       </section>
 
       <section className="container mx-auto max-w-6xl px-4 py-16">
+        {/* Demo hidup (12 vertikal dari Andalan Go Kit) — hilang kalau NEXT_PUBLIC_DEMO_BASE kosong */}
+        <LiveDemoBand />
+
         {/* Ide #1: DemoMatcher di atas grid */}
         <Suspense
           fallback={
