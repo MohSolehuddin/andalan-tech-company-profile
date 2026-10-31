@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone, ShoppingBag } from "lucide-react";
 import { DEMO_WA, waLink } from "@/lib/demo/wa";
 
@@ -86,11 +87,11 @@ export default function OlehContact() {
         <div className="mt-16 border-t border-white/10 pt-8 text-center text-xs text-stone-400">
           © {new Date().getFullYear()} Oleh-Oleh Khas Situbondo — Demo website
           oleh{" "}
-          <a
+          <Link
             href="/"
             className="font-medium text-stone-300 hover:text-white hover:underline">
             Andalan Tech
-          </a>
+          </Link>
           .
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Banknote, Calculator, Check, Clock, FileText, MessageCircle, Shield, ThumbsUp } from "lucide-react";
+import { Calculator, Check, Clock, FileText, MessageCircle, Shield, ThumbsUp } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 const leasingPartners = [

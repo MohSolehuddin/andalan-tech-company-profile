@@ -1,4 +1,4 @@
-import { Clock, MapPin, MessageCircle, Monitor, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Monitor } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 const steps = [

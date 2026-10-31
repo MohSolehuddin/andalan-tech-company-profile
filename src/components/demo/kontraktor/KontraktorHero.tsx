@@ -1,4 +1,4 @@
-import { HardHat, CheckCircle2, MessageCircle, Ruler, ShieldCheck } from "lucide-react";
+import { HardHat, CheckCircle2, MessageCircle, Ruler } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 const trustMetrics = [

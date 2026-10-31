@@ -1,4 +1,4 @@
-import { Award, CheckCircle, FileCheck, MessageCircle, QrCode, ShieldCheck } from "lucide-react";
+import { Award, FileCheck, MessageCircle, QrCode, ShieldCheck } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 const certBenefits = [

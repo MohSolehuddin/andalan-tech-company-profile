@@ -1,5 +1,4 @@
 import { Wrench, ShieldCheck, Clock, Calendar } from "lucide-react";
-import { waLink } from "@/lib/demo/wa";
 
 const highlights = [
   { icon: ShieldCheck, label: "Garansi servis 14 hari" },

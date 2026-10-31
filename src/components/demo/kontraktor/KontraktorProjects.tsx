@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, MapPin, Maximize2, MessageCircle } from "lucide-react";
+import { Calendar, MapPin, Maximize2, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 const projects = [

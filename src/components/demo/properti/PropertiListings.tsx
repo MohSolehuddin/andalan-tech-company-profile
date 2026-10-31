@@ -1,4 +1,4 @@
-import { Bed, Bath, Compass, MapPin, Maximize2, MessageCircle } from "lucide-react";
+import { Bed, Bath, MapPin, Maximize2, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 
 interface Listing {
