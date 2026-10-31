@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
-// TODO: ketatkan setelah audit inline script
+// Catatan CSP: 'unsafe-eval' sengaja DIHAPUS (audit AUD-CP-CSP) — Next 16 produksi
+// tidak membutuhkannya. 'unsafe-inline' dipertahankan karena inline bootstrap script
+// Next dan style Tailwind belum memakai nonce/hash.
 const cspHeader =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 
 const securityHeaders = [
   {
