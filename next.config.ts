@@ -34,6 +34,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Deploy VPS pribadi (2 GB): pakai standalone supaya tidak perlu `next start`
+  // dengan seluruh node_modules. Hasil build: .next/standalone/server.js
+  output: "standalone",
   async headers() {
     return [
       {

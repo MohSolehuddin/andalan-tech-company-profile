@@ -1,0 +1,34 @@
+# Image runtime company profile Andalan Tech (Next.js 16, output: "standalone").
+#
+# Kenapa bukan `next build` di dalam Docker di VPS: VPS pribadi hanya 2 GB dan sudah
+# menjalankan personal-os. Build Next bisa memakai >1 GB. Jadi build dilakukan di
+# laptop, hasilnya dikirim sebagai tarball, dan image ini hanya menyalin artefak.
+#
+# Pakai (dari root repo, setelah artefak ada di build/):
+#   docker build -f Dockerfile.compro -t andalan-compro:<tag> .
+FROM node:22-alpine
+
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0 \
+    NEXT_TELEMETRY_DISABLED=1
+
+RUN addgroup -S app && adduser -S app -G app
+
+WORKDIR /app
+
+COPY build/standalone/ ./
+COPY build/static/ ./.next/static/
+COPY build/public/ ./public/
+
+# next/image menulis cache ke .next/cache — pastikan bisa ditulis user non-root.
+RUN mkdir -p .next/cache/images && chown -R app:app /app
+
+USER app
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1
+
+CMD ["node", "server.js"]
