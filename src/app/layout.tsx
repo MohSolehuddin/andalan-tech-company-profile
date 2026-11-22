@@ -54,6 +54,24 @@ export const viewport: Viewport = {
   themeColor: "#0b1f4b",
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Andalan Tech",
+  url: siteUrl,
+  email: "hello@andalan.tech",
+  telephone: "+62-877-4596-8545",
+  description:
+    "Jasa pembuatan website modern, cepat, dan SEO-friendly untuk UMKM dan bisnis di Indonesia.",
+  areaServed: "ID",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Situbondo",
+    addressRegion: "Jawa Timur",
+    addressCountry: "ID",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -63,6 +81,12 @@ export default function RootLayout({
     <html lang="id">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         {children}
       </body>
     </html>

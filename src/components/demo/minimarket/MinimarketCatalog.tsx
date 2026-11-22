@@ -23,7 +23,7 @@ const products: Product[] = [
   { id: 7, name: "Biskuit Cokelat Sandwich", category: "Minuman & Snack", price: "Rp 10.500", unit: "133 gram", emoji: "🍪" },
   { id: 8, name: "Teh Celup Melati Wangi", category: "Minuman & Snack", price: "Rp 8.000", unit: "Isi 25 kantong", emoji: "🍵" },
   { id: 9, name: "Cairan Pencuci Piring Jeruk Nipis", category: "Kebutuhan Rumah", price: "Rp 13.500", unit: "Pouch 750 ml", emoji: "🍽️" },
-  { id: 10, name: "Pembersih Lantai Aroma Pinus", category: "Kebutuhan Rumah", price: "Rp 14.000", unit: "Pouch 800 ml", emoji: "✨" },
+  { id: 10, name: "Pembersih Lantai Aroma Pinus", category: "Kebutuhan Rumah", price: "Rp 14.000", unit: "Pouch 800 ml", emoji: "🧴" },
   { id: 11, name: "Tisu Wajah Premium", category: "Kebutuhan Rumah", price: "Rp 11.500", unit: "250 sheets", emoji: "🧻" },
   { id: 12, name: "Sabun Mandi Cair Antibakteri", category: "Perawatan Tubuh", price: "Rp 24.500", unit: "Refill 450 ml", emoji: "🧼" },
   { id: 13, name: "Sampo Anti Ketombe", category: "Perawatan Tubuh", price: "Rp 34.000", unit: "Botol 320 ml", emoji: "🧴" },

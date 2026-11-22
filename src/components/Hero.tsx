@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Zap } from "lucide-react";
+import { ArrowUpRight, Zap } from "lucide-react";
+import { liveSkorWebUrl } from "@/lib/demo/live";
 
 const Hero = () => {
+  const skorWebUrl = liveSkorWebUrl();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Content */}
@@ -61,6 +64,28 @@ const Hero = () => {
               </div>
               <div className="text-sm font-medium text-muted-foreground">Uptime</div>
             </div>
+          </div>
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <Link
+              href="/proses"
+              className="underline underline-offset-4 hover:text-primary transition-colors">
+              Alur kerja 14 hari
+            </Link>
+            <Link
+              href="/bukti"
+              className="underline underline-offset-4 hover:text-primary transition-colors">
+              Bukti &amp; garansi revisi 30 hari
+            </Link>
+            {skorWebUrl && (
+              <a
+                href={skorWebUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#A8530F] underline underline-offset-4 hover:text-primary transition-colors">
+                Cek skor website gratis
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            )}
           </div>
         </div>
       </div>

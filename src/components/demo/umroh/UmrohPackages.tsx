@@ -40,7 +40,7 @@ const packages: PackageItem[] = [
     name: "Umroh VIP Bintang 5 (12 Hari)",
     badge: "Fasilitas Mewah",
     badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-    emoji: "✨",
+    emoji: "🕌",
     duration: "12 Hari Perjalanan",
     price: "Rp 35.800.000",
     flight: "Garuda Indonesia Direct",

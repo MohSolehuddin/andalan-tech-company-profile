@@ -112,3 +112,33 @@ export function liveDemoUrl(slug: string): string | null {
   const base = liveDemoBase();
   return base ? `${base}/demo/proyek/${slug}` : null;
 }
+
+/** URL katalog 12 demo proyek hidup, atau null kalau basis belum diset. */
+export function liveProyekUrl(): string | null {
+  const base = liveDemoBase();
+  return base ? `${base}/demo/proyek` : null;
+}
+
+/** URL alat Cek Skor Website Gratis, atau null kalau basis belum diset. */
+export function liveSkorWebUrl(): string | null {
+  const base = liveDemoBase();
+  return base ? `${base}/skor-web` : null;
+}
+
+/** URL demo Order/Kuliner hidup, atau null kalau basis belum diset. */
+export function liveKulinerUrl(): string | null {
+  const base = liveDemoBase();
+  return base ? `${base}/demo/kuliner` : null;
+}
+
+/** URL galeri 25 tema Order/Kuliner, atau null kalau basis belum diset. */
+export function liveKulinerTemaUrl(): string | null {
+  const base = liveDemoBase();
+  return base ? `${base}/demo/kuliner/tema` : null;
+}
+
+/** URL demo Booking Barbershop hidup, atau null kalau basis belum diset. */
+export function liveBookingUrl(): string | null {
+  const base = liveDemoBase();
+  return base ? `${base}/demo` : null;
+}

@@ -53,7 +53,7 @@ const jewelryList: JewelryItem[] = [
     karat: "Emas Kuning 17K (750)",
     weight: "± 2.35 gr",
     price: "Rp 2.980.000",
-    emoji: "✨",
+    emoji: "💍",
     gradient: "from-amber-200 to-yellow-500",
   },
   {

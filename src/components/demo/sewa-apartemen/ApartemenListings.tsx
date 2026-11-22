@@ -98,7 +98,7 @@ const units: RentalUnit[] = [
     bedType: "Mezzanine Queen Bed",
     bathType: "KM Dalam Modern",
     features: ["High Ceiling Aesthetic", "Workstation Ergonomis", "Smart Door Lock"],
-    emoji: "✨",
+    emoji: "🏢",
     gradientClass: "from-indigo-900 to-slate-950",
   },
 ];

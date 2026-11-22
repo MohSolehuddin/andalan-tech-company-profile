@@ -34,7 +34,7 @@ const concepts: Concept[] = [
     id: 3,
     title: "Grand Royal Ballroom",
     theme: "Luxury & Glamour",
-    emoji: "✨",
+    emoji: "💐",
     gradient: "from-rose-600 to-rose-900",
   },
   {

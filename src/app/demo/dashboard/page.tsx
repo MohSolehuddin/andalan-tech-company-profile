@@ -74,11 +74,13 @@ const DashboardDemoPage = () => {
           <div className="space-y-6 px-4 py-6 sm:px-6 lg:px-8">
             <DashStats />
             <DashChart />
-            <div className="grid gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              <div className="min-w-0 lg:col-span-2">
                 <DashTable />
               </div>
-              <DashActivity />
+              <div className="min-w-0">
+                <DashActivity />
+              </div>
             </div>
           </div>
         </div>

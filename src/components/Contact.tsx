@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { contactSchema } from "@/lib/schema/contactSchema";
+import { waLink } from "@/lib/demo/wa";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, MapPin, MessageSquare, Send } from "lucide-react";
 import { useState } from "react";
@@ -156,7 +157,7 @@ const Contact = () => {
                     <FormItem>
                       <FormLabel>Nama Lengkap</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" {...field} />
+                        <Input placeholder="Budi Santoso" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -172,7 +173,7 @@ const Contact = () => {
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="john@example.com"
+                          placeholder="budi@usahaku.id"
                           {...field}
                         />
                       </FormControl>
@@ -251,9 +252,26 @@ const Contact = () => {
                     </p>
                   )}
                   {status === "error" && (
-                    <p className="rounded-md border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-                      {errorMessage}
-                    </p>
+                    <div className="space-y-2.5 rounded-md border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
+                      <p>{errorMessage}</p>
+                      <a
+                        href={waLink(
+                          [
+                            "Halo Andalan Tech, saya ingin konsultasi proyek website.",
+                            form.getValues("name") ? `Nama: ${form.getValues("name")}` : "",
+                            form.getValues("service") ? `Layanan: ${form.getValues("service")}` : "",
+                            form.getValues("message") ? `Pesan: ${form.getValues("message")}` : "",
+                          ]
+                            .filter(Boolean)
+                            .join("\n")
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
+                        <MessageSquare className="h-3.5 w-3.5" aria-hidden />
+                        Kirim pesan ini lewat WhatsApp
+                      </a>
+                    </div>
                   )}
                 </div>
 

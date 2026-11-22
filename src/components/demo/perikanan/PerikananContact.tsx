@@ -43,9 +43,15 @@ export default function PerikananContact() {
             <div className="flex items-start gap-3 border-t border-white/10 pt-4">
               <Phone className="mt-1 h-5 w-5 shrink-0 text-cyan-400" />
               <div>
-                <p className="font-semibold text-white">WhatsApp & Telepon</p>
-                <p className="mt-1 text-sm text-slate-300">+62 877 4596 8545</p>
-                <p className="text-xs text-slate-400">Layanan CS & Order: 05.00 - 21.00 WIB</p>
+                <p className="font-semibold text-white">WhatsApp &amp; Telepon</p>
+                <a
+                  href="https://wa.me/6287745968545"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-sm text-slate-300 underline-offset-2 hover:text-cyan-300 hover:underline">
+                  +62 877 4596 8545
+                </a>
+                <p className="text-xs text-slate-400">Layanan CS &amp; Order: 05.00 - 21.00 WIB</p>
               </div>
             </div>
 
@@ -53,7 +59,11 @@ export default function PerikananContact() {
               <Mail className="mt-1 h-5 w-5 shrink-0 text-cyan-400" />
               <div>
                 <p className="font-semibold text-white">Email Kerjasama B2B</p>
-                <p className="mt-1 text-sm text-slate-300">halo@andalan.tech</p>
+                <a
+                  href="mailto:hello@andalan.tech"
+                  className="mt-1 inline-block text-sm text-slate-300 underline-offset-2 hover:text-cyan-300 hover:underline">
+                  hello@andalan.tech
+                </a>
               </div>
             </div>
           </div>

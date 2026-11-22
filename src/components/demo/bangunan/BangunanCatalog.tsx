@@ -21,7 +21,7 @@ const materials: Material[] = [
   { id: 5, name: "Cat Tembok Interior 5 kg", price: "Rp 139.000", category: "Cat & Finishing", emoji: "🎨", gradient: "from-orange-400 to-rose-500" },
   { id: 6, name: "Cat Kayu & Besi 1 kg", price: "Rp 57.000", category: "Cat & Finishing", emoji: "🖌️", gradient: "from-red-400 to-orange-500" },
   { id: 7, name: "Keramik Lantai 40x40 (dus)", price: "Rp 65.000", category: "Keramik & Lantai", emoji: "🟫", gradient: "from-amber-500 to-amber-700" },
-  { id: 8, name: "Nat Keramik 1 kg", price: "Rp 18.000", category: "Keramik & Lantai", emoji: "✨", gradient: "from-yellow-300 to-amber-500" },
+  { id: 8, name: "Nat Keramik 1 kg", price: "Rp 18.000", category: "Keramik & Lantai", emoji: "🧱", gradient: "from-yellow-300 to-amber-500" },
 ];
 
 const categories = ["Semua", "Semen & Pasir", "Besi & Baja", "Cat & Finishing", "Keramik & Lantai"];
