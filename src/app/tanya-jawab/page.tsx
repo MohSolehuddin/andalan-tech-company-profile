@@ -20,7 +20,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Tanya Jawab & Keberatan Nyata",
   description:
-    "Jawaban jujur atas 8 keraguan dan pertanyaan nyata calon klien seputar pembuatan website: perbandingan dengan Instagram, pengelolaan tanpa staf IT, biaya perpanjangan, hingga batasan proyek.",
+    "Jawaban jujur atas 8 keraguan calon klien soal website: banding Instagram, kelola tanpa staf IT, biaya perpanjangan, hingga proyek yang kami tolak.",
   path: "/tanya-jawab",
   ogDescription:
     "Transparansi tanya jawab tanpa testimoni buatan: menjawab keraguan nyata pemilik bisnis sebelum memutuskan membuat website.",

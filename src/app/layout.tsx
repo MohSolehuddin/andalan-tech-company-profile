@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Andalan Tech menyediakan jasa pembuatan website modern yang cepat dan SEO-friendly untuk UMKM & bisnis di Situbondo dan seluruh Indonesia. Server, hosting, SSL, dan monitoring kami urus penuh.",
+    "Jasa pembuatan website cepat dan SEO-friendly untuk UMKM & bisnis di Situbondo dan seluruh Indonesia. Hosting, SSL, dan perawatan kami urus penuh.",
   keywords: [
     "jasa pembuatan website",
     "jasa pembuatan website UMKM",

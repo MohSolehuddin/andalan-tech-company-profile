@@ -15,7 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Katalog 62+ Demo Website UMKM Siap Pakai",
   description:
-    "Jelajahi 62+ contoh website fungsional Andalan Tech untuk warung, kafe, klinik, bengkel, pesantren, toko online, dan 12 demo proyek interaktif. Bisa dicoba langsung dari HP.",
+    "Jelajahi 62+ demo website UMKM dan 12 demo proyek interaktif Andalan Tech: warung, kafe, klinik, bengkel, pesantren, dan toko online siap coba di HP.",
   path: "/demo",
   keywords: [
     "contoh website UMKM",

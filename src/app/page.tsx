@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Jasa Pembuatan Website Cepat & SEO — Andalan Tech",
   absoluteTitle: true,
   description:
-    "Andalan Tech menyediakan jasa pembuatan website cepat, stabil, dan SEO-friendly untuk UMKM & bisnis di Situbondo dan seluruh Indonesia. Cek 62+ demo langsung & harga transparan.",
+    "Jasa pembuatan website cepat, stabil, dan SEO-friendly untuk UMKM & bisnis Indonesia. Cek 62+ demo langsung, harga transparan, server & SSL kami urus.",
   path: "/",
 });
 

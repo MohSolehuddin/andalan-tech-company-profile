@@ -23,7 +23,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Paket & Harga Pembuatan Website Transparan",
   description:
-    "Pilihan paket pembuatan website transparan untuk UMKM, bisnis, dan profesional: Starter, Bisnis, Pro, dan Custom. Lengkap dengan simulasi biaya dan rincian fitur.",
+    "Paket pembuatan website transparan untuk UMKM dan bisnis: Starter, Bisnis, Pro, dan Custom. Lengkap dengan simulasi biaya dan rincian fitur.",
   path: "/paket",
   keywords: [
     "harga pembuatan website",
