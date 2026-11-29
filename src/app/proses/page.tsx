@@ -14,26 +14,32 @@ import {
 } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildHowToJsonLd } from "@/lib/jsonld";
 import { PROCESS_TIMELINE } from "@/lib/process";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Alur Kerja 14 Hari Pembuatan Website — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Alur Kerja 14 Hari Pembuatan Website",
   description:
     "Transparansi jadwal pengerjaan website 14 hari kerja: rincian pembagian tugas teknis Andalan Tech dan materi yang perlu disiapkan oleh pemilik bisnis.",
-  alternates: {
-    canonical: "/proses",
-  },
-  openGraph: {
-    title: "Alur Kerja 14 Hari Pembuatan Website — Andalan Tech",
-    description:
-      "Jadwal pasti dan pembagian tanggung jawab yang jelas sejak hari pertama hingga website meluncur di domain resmi Anda.",
-    url: "/proses",
-  },
-};
+  path: "/proses",
+  ogDescription:
+    "Jadwal pasti dan pembagian tanggung jawab yang jelas sejak hari pertama hingga website meluncur di domain resmi Anda.",
+});
+
+const prosesSchemas = [
+  buildHowToJsonLd(PROCESS_TIMELINE),
+  buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Alur Kerja 14 Hari", path: "/proses" },
+  ]),
+];
 
 export default function ProsesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={prosesSchemas} />
       {/* Top Navigation */}
       <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="container mx-auto flex max-w-6xl items-center justify-between px-4 py-3">

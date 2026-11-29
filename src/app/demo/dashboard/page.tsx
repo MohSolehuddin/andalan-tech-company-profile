@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildDemoMetadata } from "@/lib/seo";
 import { Bell, Plus, Search } from "lucide-react";
 import DashSidebar from "@/components/demo/dashboard/DashSidebar";
 import DashStats from "@/components/demo/dashboard/DashStats";
@@ -6,11 +7,11 @@ import DashChart from "@/components/demo/dashboard/DashChart";
 import DashTable from "@/components/demo/dashboard/DashTable";
 import DashActivity from "@/components/demo/dashboard/DashActivity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildDemoMetadata({
+  slug: "dashboard",
   title: "NusaAdmin — Demo Dashboard & Admin | Andalan Tech",
-  description:
-    "Demo aplikasi admin & dashboard oleh Andalan Tech: kartu KPI, grafik pendapatan, tabel pesanan, dan panel aktivitas dalam satu panel modern.",
-};
+  description: "Demo aplikasi admin & dashboard oleh Andalan Tech: kartu KPI, grafik pendapatan, tabel pesanan, dan panel aktivitas dalam satu panel modern.",
+});
 
 const mobileNav = ["Dashboard", "Pesanan", "Produk", "Pelanggan", "Laporan"];
 

@@ -14,13 +14,21 @@ import { formatIDR, PACKAGE_TIERS } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
 import sizes from "@/lib/demo/sizes.json";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Bukti yang Bisa Anda Periksa — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Bukti & Garansi yang Bisa Anda Periksa",
   description:
-    "Harga publik, garansi revisi 30 hari, kepemilikan domain dan hosting, serta ukuran halaman demo yang bisa Anda periksa sendiri.",
-  alternates: { canonical: "/bukti" },
-};
+    "Harga publik, garansi revisi 30 hari, kepemilikan domain dan hosting atas nama klien, serta ukuran halaman demo yang bisa Anda periksa sendiri.",
+  path: "/bukti",
+});
+
+const buktiBreadcrumb = buildBreadcrumbJsonLd([
+  { name: "Beranda", path: "/" },
+  { name: "Bukti & Garansi", path: "/bukti" },
+]);
 
 type SizeReport = {
   generatedAt?: string;
@@ -74,6 +82,7 @@ const policyItems = [
 export default function BuktiPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={buktiBreadcrumb} />
       <nav className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="container mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link

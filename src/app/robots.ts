@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = (process.env.APP_DOMAIN ?? "https://andalan.tech").replace(/\/+$/, "");
+import { getSiteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+      },
+    ],
     sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

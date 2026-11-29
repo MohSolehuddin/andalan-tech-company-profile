@@ -11,13 +11,27 @@ import {
 import { PACKAGE_TIERS, ADDONS, formatIDR } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { PaketSimulator } from "@/components/pricing/PaketSimulator";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildOfferCatalogJsonLd,
+} from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Paket & Harga Pembuatan Website — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Paket & Harga Pembuatan Website Transparan",
   description:
-    "Pilihan paket pembuatan website transparan dan terjangkau untuk bisnis, UMKM, dan profesional: Starter, Bisnis, Pro, dan Custom.",
-};
+    "Pilihan paket pembuatan website transparan untuk UMKM, bisnis, dan profesional: Starter, Bisnis, Pro, dan Custom. Lengkap dengan simulasi biaya dan rincian fitur.",
+  path: "/paket",
+  keywords: [
+    "harga pembuatan website",
+    "paket website UMKM",
+    "biaya bikin website",
+    "jasa website terjangkau",
+  ],
+});
 
 const faqs = [
   {
@@ -39,8 +53,18 @@ const faqs = [
 ];
 
 export default function PaketPage() {
+  const paketSchemas = [
+    buildOfferCatalogJsonLd(PACKAGE_TIERS),
+    buildFaqJsonLd(faqs.map((item) => ({ question: item.q, answer: item.a }))),
+    buildBreadcrumbJsonLd([
+      { name: "Beranda", path: "/" },
+      { name: "Paket & Harga", path: "/paket" },
+    ]),
+  ];
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={paketSchemas} />
       {/* Top Navigation */}
       <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="container mx-auto flex max-w-6xl items-center justify-between px-4 py-3">

@@ -5,16 +5,47 @@ import { DEMO_CATEGORIES } from "@/lib/demo/types";
 import { DemoHubList } from "@/components/demo-hub/DemoHubList";
 import { DemoMatcher } from "@/components/demo-hub/DemoMatcher";
 import { LiveDemoBand } from "@/components/demo-hub/LiveDemoBand";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+} from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Demo Website — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Katalog 62+ Demo Website UMKM Siap Pakai",
   description:
-    "Kumpulan demo website siap pakai oleh Andalan Tech: restoran, klinik, toko online, dan lainnya.",
-};
+    "Jelajahi 62+ contoh website fungsional Andalan Tech untuk warung, kafe, klinik, bengkel, pesantren, toko online, dan 12 demo proyek interaktif. Bisa dicoba langsung dari HP.",
+  path: "/demo",
+  keywords: [
+    "contoh website UMKM",
+    "demo website usaha",
+    "contoh website warung",
+    "contoh website klinik",
+    "contoh website toko online",
+  ],
+  index: true,
+  follow: true,
+});
+
+const demoHubSchemas = [
+  buildCollectionPageJsonLd({
+    path: "/demo",
+    name: "Katalog 62+ Demo Website UMKM Siap Pakai — Andalan Tech",
+    description:
+      "Kumpulan contoh website fungsional siap pakai untuk berbagai jenis UMKM dan bisnis di Indonesia.",
+    numberOfItems: demoItems.length,
+  }),
+  buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Demo Website", path: "/demo" },
+  ]),
+];
 
 export default function DemoIndexPage() {
   return (
     <div className="min-h-screen bg-neutral-50">
+      <JsonLd data={demoHubSchemas} />
       <section className="bg-neutral-950 px-4 py-16 text-white">
         <div className="container mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-neutral-300">

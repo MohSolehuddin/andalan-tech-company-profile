@@ -7,6 +7,10 @@ import type { DemoItem } from "@/lib/demo/types";
 import { getDemoFit } from "@/lib/demo/fits";
 import { formatIDR, tierBadgeClass, tierById } from "@/lib/pricing";
 import { waLink } from "@/lib/demo/wa";
+import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
+import { buildPageMetadata } from "@/lib/seo";
 
 interface KebutuhanConfig {
   slug: string;
@@ -106,14 +110,16 @@ export async function generateMetadata({
   const config = KEBUTUHAN_CONFIGS[kebutuhan];
   if (!config) {
     return {
-      title: "Kebutuhan Website — Andalan Tech",
+      title: "Kebutuhan Website",
+      robots: { index: false, follow: true },
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: config.pageTitle,
     description: config.metaDesc,
-  };
+    path: `/mulai/${config.slug}`,
+  });
 }
 
 export default async function KebutuhanPage({
@@ -134,9 +140,14 @@ export default async function KebutuhanPage({
     .filter((d): d is DemoItem => Boolean(d));
 
   const recommendedTier = tierById(config.recommendedTierId);
+  const breadcrumbSchema = buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: config.navLabel, path: `/mulai/${config.slug}` },
+  ]);
 
   return (
-    <div className="min-h-screen bg-neutral-50 pb-20">
+    <div className="min-h-screen bg-neutral-50">
+      <JsonLd data={breadcrumbSchema} />
       {/* Hero Problem-Oriented */}
       <section className="border-b border-neutral-200 bg-neutral-950 px-4 py-16 text-white md:py-20">
         <div className="container mx-auto max-w-4xl">
@@ -406,6 +417,9 @@ export default async function KebutuhanPage({
             </a>
           </div>
         </section>
+      </div>
+      <div className="mt-20">
+        <Footer />
       </div>
     </div>
   );

@@ -12,26 +12,37 @@ import {
 } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/jsonld";
 import { OBJECTIONS } from "@/lib/objections";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tanya Jawab & Keberatan Nyata — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tanya Jawab & Keberatan Nyata",
   description:
-    "Jawaban jujur atas 8 keraguan dan pertanyaan nyata calon klien seputar pembuatan website: dari perbandingan dengan Instagram, pengelolaan tanpa staf teknis, hingga batasan proyek yang kami tolak.",
-  alternates: {
-    canonical: "/tanya-jawab",
-  },
-  openGraph: {
-    title: "Tanya Jawab & Keberatan Nyata — Andalan Tech",
-    description:
-      "Transparansi tanya jawab tanpa testimoni buatan: menjawab keraguan nyata pemilik bisnis sebelum memutuskan membuat website.",
-    url: "/tanya-jawab",
-  },
-};
+    "Jawaban jujur atas 8 keraguan dan pertanyaan nyata calon klien seputar pembuatan website: perbandingan dengan Instagram, pengelolaan tanpa staf IT, biaya perpanjangan, hingga batasan proyek.",
+  path: "/tanya-jawab",
+  ogDescription:
+    "Transparansi tanya jawab tanpa testimoni buatan: menjawab keraguan nyata pemilik bisnis sebelum memutuskan membuat website.",
+});
+
+const tanyaJawabSchemas = [
+  buildFaqJsonLd(
+    OBJECTIONS.map((item) => ({
+      question: item.question,
+      answer: item.answer,
+    }))
+  ),
+  buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Tanya Jawab", path: "/tanya-jawab" },
+  ]),
+];
 
 export default function TanyaJawabPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={tanyaJawabSchemas} />
       {/* Top Navigation */}
       <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="container mx-auto flex max-w-6xl items-center justify-between px-4 py-3">

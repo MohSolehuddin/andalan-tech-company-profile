@@ -1,3 +1,5 @@
+import { formatIDR, tierById } from "./pricing";
+
 export interface ObjectionItem {
   id: string;
   category: string;
@@ -61,7 +63,7 @@ export const OBJECTIONS: ObjectionItem[] = [
     coreObjection:
       "Takut awalnya murah namun di tahun kedua dipaksa membayar biaya perpanjangan fantastis.",
     answer:
-      "Tidak ada biaya siluman sama sekali. Skema harga kami terpampang transparan dan dapat Anda periksa kapan saja di halaman paket.\n\nBiaya pembuatan website dibayarkan sekali di awal. Untuk tahun-tahun berikutnya, satu-satunya biaya adalah perpanjangan sewa domain resmi (.com / .id), cloud hosting berkecepatan tinggi, sertifikat keamanan SSL, dan pemantauan server harian. Biayanya mulai dari Rp 350.000/tahun untuk paket Starter dan Rp 600.000/tahun untuk paket Bisnis. Tidak ada biaya langganan plugin berbayar atau biaya wajib lainnya.",
+      `Tidak ada biaya siluman sama sekali. Skema harga kami terpampang transparan dan dapat Anda periksa kapan saja di halaman paket.\n\nBiaya pembuatan website dibayarkan sekali di awal. Untuk tahun-tahun berikutnya, satu-satunya biaya adalah perpanjangan sewa domain resmi (.com / .id), cloud hosting berkecepatan tinggi, sertifikat keamanan SSL, dan pemantauan server harian. Biayanya mulai dari ${formatIDR(tierById("starter")?.renewalPrice ?? 500000)}/tahun untuk paket Starter dan ${formatIDR(tierById("bisnis")?.renewalPrice ?? 900000)}/tahun untuk paket Bisnis. Tidak ada biaya langganan plugin berbayar atau biaya wajib lainnya.`,
     actionTip:
       "Biaya perpanjangan tahunan sudah dicantumkan dalam lembar penawaran awal dan tidak akan dinaikkan sepihak.",
   },

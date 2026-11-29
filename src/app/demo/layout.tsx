@@ -12,9 +12,9 @@ import {
 } from "@/components/demo/DemoModeBanner";
 
 export const metadata: Metadata = {
-  title: "Demo Website — Andalan Tech",
-  // Demos are templates — keep them out of search results.
-  robots: { index: false, follow: false },
+  title: "Demo Website",
+  // Demos are templates — keep them out of search results while keeping links crawlable.
+  robots: { index: false, follow: true },
 };
 
 export default function DemoLayout({

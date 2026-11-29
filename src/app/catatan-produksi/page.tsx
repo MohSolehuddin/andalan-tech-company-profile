@@ -3,27 +3,30 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Info, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/demo/wa";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/jsonld";
 import { PRODUCTION_NOTES } from "@/lib/demo/production-notes";
 import { ComparisonSlider } from "@/components/production/ComparisonSlider";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Catatan Produksi Sebelum & Sesudah — Andalan Tech",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Catatan Produksi Sebelum & Sesudah",
   description:
     "Catatan produksi internal pembuatan demo website UMKM Andalan Tech: perbandingan versi awal vs versi akhir, alasan perubahan desain, dan trade-off fungsional.",
-  alternates: {
-    canonical: "/catatan-produksi",
-  },
-  openGraph: {
-    title: "Catatan Produksi Sebelum & Sesudah — Andalan Tech",
-    description:
-      "Transparansi proses desain internal Andalan Tech: membuang elemen berat dan foto stok palsu demi kecepatan serta kejujuran informasi.",
-    url: "/catatan-produksi",
-  },
-};
+  path: "/catatan-produksi",
+  ogDescription:
+    "Transparansi proses desain internal Andalan Tech: membuang elemen berat dan foto stok palsu demi kecepatan serta kejujuran informasi.",
+});
+
+const catatanBreadcrumb = buildBreadcrumbJsonLd([
+  { name: "Beranda", path: "/" },
+  { name: "Catatan Produksi", path: "/catatan-produksi" },
+]);
 
 export default function CatatanProduksiPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={catatanBreadcrumb} />
       {/* Top Navigation */}
       <nav className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="container mx-auto flex max-w-6xl items-center justify-between px-4 py-3">

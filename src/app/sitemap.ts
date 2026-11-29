@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = (process.env.APP_DOMAIN ?? "https://andalan.tech").replace(/\/+$/, "");
+import { canonicalUrl } from "@/lib/seo";
 
 const STATIC_ROUTES: Array<{
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 }> = [
-  { path: "", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/paket", changeFrequency: "monthly", priority: 0.9 },
   { path: "/demo", changeFrequency: "weekly", priority: 0.9 },
   { path: "/mulai/jualan-online", changeFrequency: "monthly", priority: 0.85 },
@@ -23,7 +22,7 @@ const STATIC_ROUTES: Array<{
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return STATIC_ROUTES.map((route) => ({
-    url: `${siteUrl}${route.path || "/"}`,
+    url: canonicalUrl(route.path),
     lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
